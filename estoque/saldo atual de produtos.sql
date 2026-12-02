@@ -33,7 +33,7 @@ from SB2010 SB2
     inner join SB1010 SB1
         on SB1.D_E_L_E_T_ = ''
         and SB1.B1_COD = SB2.B2_COD
-        and SB1.B1_GRUPO like '1%'
+        and (SB1.B1_GRUPO like '1%' or SB1.B1_GRUPO like '22%')
         
         inner join SBM010 SBM
             on SBM.D_E_L_E_T_ = ''

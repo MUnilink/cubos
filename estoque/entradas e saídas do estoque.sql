@@ -61,7 +61,7 @@
             on SB1.D_E_L_E_T_ = ''
             and SB1.B1_COD = SD3.D3_COD
             and SB1.B1_GRUPO like '1%'
-            and SB1.B1_GRUPO != '1130'
+            and (SB1.B1_GRUPO like '1%' or SB1.B1_GRUPO like '22%')
         	
             left join STJ010 STJ (nolock)
                 on STJ.D_E_L_E_T_ = ''
@@ -142,7 +142,7 @@ union
             on SB1.D_E_L_E_T_ = ''
             and SB1.B1_COD = SD1.D1_COD
             and SB1.B1_GRUPO like '1%'
-            and SB1.B1_GRUPO != '1130'
+            and (SB1.B1_GRUPO like '1%' or SB1.B1_GRUPO like '22%')
         	
             left join STJ010 STJ (nolock)
                 on STJ.D_E_L_E_T_ = ''
@@ -228,7 +228,7 @@ union
             on SB1.D_E_L_E_T_ = ''
             and SB1.B1_COD = SD2.D2_COD
             and SB1.B1_GRUPO like '1%'
-            and SB1.B1_GRUPO != '1130'
+            and (SB1.B1_GRUPO like '1%' or SB1.B1_GRUPO like '22%')
         	
             left join STJ010 STJ (nolock)
                 on STJ.D_E_L_E_T_ = ''
