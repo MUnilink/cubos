@@ -429,4 +429,4 @@ from SC7010 SC7 (nolock)
 				and TQR.TQR_TIPMOD = ST9.T9_TIPMOD
 where
 		SC7.D_E_L_E_T_ = ''
-	and SC7.C7_EMISSAO >=:PEDIDOS_DESDE
+	and SC7.C7_EMISSAO between :PEDIDOS_DESDE and :PEDIDOS_ATE
