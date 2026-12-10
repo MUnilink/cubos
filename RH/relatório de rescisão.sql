@@ -89,16 +89,16 @@ select
     isnull
     (
         (
-            select sum(SRD010.RD_VALOR) /* econsignado mês anterior */
-            from SRD010
+            select sum(SRD.RD_VALOR) /* econsignado mês anterior */
+            from SRD010 SRD
             where
-                    SRD010.D_E_L_E_T_ = ''
-                and SRD010.RD_FILIAL = SRR.RR_FILIAL
-                and SRD010.RD_MAT = SRR.RR_MAT
-                and month(SRD010.RD_DATARQ + '01') = month(dateadd(month, -1, SRG.RG_DTAVISO))
+                    SRD.D_E_L_E_T_ = ''
+                and SRD.RD_FILIAL = SRR.RR_FILIAL
+                and SRD.RD_MAT = SRR.RR_MAT
+                and month(SRD.RD_DATARQ + '01') = month(dateadd(month, -1, SRG.RG_DTAVISO))
                 and right(SRG.RG_DTAVISO, 2) < 10
                 and SRR.RR_PD = '220'
-                and SRD010.RD_PD = PD_ECONSIGNADO.PD_VLFUT
+                and exists (select 1 from RCC010 inner join SRV010 on SRV010.RV_NATUREZ = left(RCC010.RCC_CONTEU, 4) where RCC010.D_E_L_E_T_ = '' and RCC010.RCC_CODIGO = 'S047' and left(RCC010.RCC_CONTEU, 4) = '9253' and SRV010.RV_COD = SRD.RD_PD)
         ), 0
     ) as VL_APAGAR_ECONSIGANT,
     
@@ -106,36 +106,7 @@ select
     (
         isnull(case when PD_ECONSIGNADO.PD_VLFUT is not null then SRR.RR_VALOR end, 0) + /* econsignado rescisão */
         isnull(case when SRV.RV_COD in ('759', '761', '760') then SRR.RR_VALOR end, 0) +  /* FGTS quitação, multa 40% e 13º */
-        isnull((select SRS010.RS_VALDEP from SRS010 where SRS010.D_E_L_E_T_ = '' and SRS010.RS_FILIAL = SRG.RG_FILIAL and SRS010.RS_MAT = SRG.RG_MAT and SRR.RR_PD = '990' and right(SRG.RG_DTAVISO, 2) < 10), 0) +
-        isnull
-        (
-            (
-                select sum(SRR010.RR_VALOR) /* FGTS diferença dissídio */
-                from SRR010
-                where
-                        SRR010.D_E_L_E_T_ = ''
-                    and SRR010.RR_FILIAL = SRR.RR_FILIAL
-                    and SRR010.RR_MAT = SRR.RR_MAT
-                    and SRR010.RR_PD = '968'
-                    and SRR.RR_PD = '220'
-                    and right(SRG.RG_DTAVISO, 2) < 10
-            ), 0
-        ) +
-        isnull
-        (
-            (
-                select sum(SRD010.RD_VALOR) /* econsignado mês anterior */
-                from SRD010
-                where
-                        SRD010.D_E_L_E_T_ = ''
-                    and SRD010.RD_FILIAL = SRR.RR_FILIAL
-                    and SRD010.RD_MAT = SRR.RR_MAT
-                    and month(SRD010.RD_DATARQ + '01') = month(dateadd(month, -1, SRG.RG_DTAVISO))
-                    and right(SRG.RG_DTAVISO, 2) < 10
-                    and SRR.RR_PD = '220'
-                    and SRD010.RD_PD = PD_ECONSIGNADO.PD_VLFUT
-            ), 0
-        )
+        isnull((select SRS010.RS_VALDEP from SRS010 where SRS010.D_E_L_E_T_ = '' and SRS010.RS_FILIAL = SRG.RG_FILIAL and SRS010.RS_MAT = SRG.RG_MAT and SRR.RR_PD = '990' and right(SRG.RG_DTAVISO, 2) < 10), 0)
     ) end as VL_APAGAR,
     
     SRR.RR_PERIODO as PERIODO
