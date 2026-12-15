@@ -35,6 +35,10 @@ select
     VIAGEM.ID_MOTORISTA,
     VIAGEM.ID_ROTA,
     DYX.DYX_DATDIA as DATA_DIARIA,
+
+    row_number() over(partition by DF1.ID_AGENDAMENTO order by DF1.ID_AGENDAMENTO) as qtd_age,
+    row_number() over(partition by VIAGEM.ID_VIAGEM order by VIAGEM.ID_VIAGEM) as qtd_vga,
+    row_number() over(partition by DT6.DT6_FILDOC, DT6.DT6_DOC, DT6.DT6_SERIE order by DT6.DT6_FILDOC, DT6.DT6_DOC, DT6.DT6_SERIE) as qtd_doc,
     
     cast(DYX.DYX_QTDE as int) as QTD,
     cast(DYX.DYX_VLRTOT as numeric(15, 2)) as VALOR_UNI,
