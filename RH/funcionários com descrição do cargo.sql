@@ -71,6 +71,7 @@ select
 		else 'outros'
 	end as TIPO_CONTRATO,
 	trim(SRA.RA_CODUNIC) as COD_UNICO,
+	trim(upper(Z25.Z25_NOME)) as 'COORDENADOR(A)',
 	
 	case when SRA.RA_ADCPERI = 2 then SRA.RA_SALARIO *.3 else 0.0 end as VL_PERICULOSIDADES,
 	case when SRA.RA_ADCINS = 4 then 1100 *.4 else 0.0 end as VL_INSALUBRIDADE,
@@ -152,4 +153,5 @@ from SRA010 SRA (nolock)
 		on RCE.D_E_L_E_T_ = ''
 		and RCE.RCE_CODIGO = SRA.RA_SINDICA
 		and RCE.RCE_FILIAL = substring(SRA.RA_FILIAL, 1, 4)
+	left join Z25010 Z25 on Z25.Z25_COD = SRA.RA_YCOORDE
 where SRA.D_E_L_E_T_ = ''
