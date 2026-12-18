@@ -153,6 +153,17 @@ select
     cast(coalesce(SD2.D2_PRUNIT, 0) as decimal(16, 4)) as VL_UNITARIO,
     cast(coalesce(SD2.D2_SEGURO, 0) as decimal(14, 2)) as VL_SEGURO,
     cast(coalesce(SD2.D2_PESO * SD2.D2_QUANT, 0) as decimal(12, 4)) as PESO_LIQUIDO,
+
+    upper(trim(F2B.F2B_REGRA)) as 'Código da Regra Fiscal',
+    upper(trim(F2B.F2B_DESC)) as 'Descrição da Regra',
+    upper(trim(F2B.F2B_TRIB)) as 'Tributo',
+
+    cast(F2D.F2D_BASE as numeric(15, 2)) AS IVA_BASE,
+    cast(F2D.F2D_ALIQ/100.0 as numeric(15, 6)) AS IVA_ALIQ,
+    cast(F2D.F2D_VALOR as numeric(15, 2)) AS IVA_VALOR,
+    
+    /*case when SF2.F2_ESPECIE = 'CTE' then sum(cast(coalesce(SD2.D2_VALICM, 0) as decimal(14, 2))) else 0.00 end as INCIDE_ICMS, /* se CTE, então valor do ICMS; se não, valor nulo */
+    1 as COEFIC_CIAP,*/
     
     trim(ZC2.ZC2_NUM) as OS_PORTUARIA,
     substring(ZC2.ZC2_NUM, 6, 10) as OS,
@@ -262,6 +273,16 @@ from SD2010 SD2 (nolock)
         on CFOP.D_E_L_E_T_ = ''
         and CFOP.X5_TABELA = '13'
         and CFOP.X5_CHAVE = SD2.D2_CF
+    left join F2D010 F2D
+        on F2D.F2D_FILIAL = SD2.D2_FILIAL
+        and F2D.F2D_IDREL = SD2.D2_IDTRIB
+        and F2D.F2D_TABELA = 'SD2'
+        and F2D.F2D_DTEXCL = ' '
+        and F2D.D_E_L_E_T_ = ' '
+        
+        left join F2B010 F2B
+            on F2B.F2B_ID = F2D.F2D_IDCAD
+            and F2B.D_E_L_E_T_ = ' '
     
     left join SC6010 SC6 (nolock)
         on SC6.D_E_L_E_T_ = ''
