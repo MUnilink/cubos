@@ -164,7 +164,11 @@ IBSM as
         left join SBM010 SBM
             on SBM.D_E_L_E_T_ = ''
             and SBM.BM_GRUPO = SB1.B1_GRUPO
-    where SD1.D_E_L_E_T_ = ''
+    where
+            SD1.D_E_L_E_T_ = ''
+        and SD1.D1_TIPO not in ('B', 'D')
+        and SD1.D1_SERIE not in ('003', '100')
+
 union
     select
         'SAÍDA' as DOCUMENTO_DE,
@@ -269,4 +273,7 @@ union
         left join SBM010 SBM
             on SBM.D_E_L_E_T_ = ''
             and SBM.BM_GRUPO = SB1.B1_GRUPO
-    where SD2.D_E_L_E_T_ = ''
+    where
+            SD2.D_E_L_E_T_ = ''
+        and SD2.D2_TIPO not in ('B', 'D')
+        and SD2.D2_SERIE not in ('003', '100')
